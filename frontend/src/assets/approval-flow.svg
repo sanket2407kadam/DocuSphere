@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">Document approval flow</title>
+  <desc id="desc">A linear approval workflow with completed and active stages.</desc>
+  <rect width="640" height="320" rx="24" fill="#242424"/>
+  <path d="M118 160H522" stroke="#5C584F" stroke-width="4" stroke-linecap="round"/>
+  <path d="M118 160H360" stroke="#C8A96B" stroke-width="4" stroke-linecap="round"/>
+  <g transform="translate(118 160)">
+    <circle r="34" fill="#C8A96B"/>
+    <path d="M-10 0l7 7 15-17" fill="none" stroke="#171717" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(254 160)">
+    <circle r="34" fill="#E4D5B5" stroke="#C8A96B" stroke-width="3"/>
+    <circle r="8" fill="#C8A96B"/>
+  </g>
+  <g transform="translate(390 160)">
+    <circle r="34" fill="#242424" stroke="#777268" stroke-width="3"/>
+    <circle r="8" fill="#777268"/>
+  </g>
+  <g transform="translate(522 160)">
+    <circle r="34" fill="#242424" stroke="#777268" stroke-width="3"/>
+    <circle r="8" fill="#777268"/>
+  </g>
+  <g fill="#EDE7DB" font-family="DM Sans, sans-serif" font-size="13" text-anchor="middle">
+    <text x="118" y="218">Submitted</text>
+    <text x="254" y="218">Manager</text>
+    <text x="390" y="218">Department</text>
+    <text x="522" y="218">Published</text>
+  </g>
+</svg>
