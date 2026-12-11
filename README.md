@@ -1,75 +1,149 @@
 # DocuSphere
 
-DocuSphere is a shared document workspace with a separate platform administrator
-dashboard and user workspace.
+**DocuSphere** is an enterprise-style shared document management platform designed to provide a centralized workspace for document storage, collaboration, and administration.
 
-## Phase 1 foundation
+It includes a dedicated **Platform Administrator Dashboard** and a separate **User Workspace**, with role-based access and document ownership controls.
 
-This phase establishes:
+## Key Features
 
-- Django REST backend with PostgreSQL-ready configuration
-- React, TypeScript, Vite, Tailwind, and TanStack Query frontend
-- JWT authentication dependencies
-- One shared document workspace with self-registration and a fixed platform administrator
-- User document vault with browse, search, upload, download, and owner-only deletion
-- Celery and Redis configuration
-- OpenAPI and Swagger documentation
-- Docker Compose infrastructure
-- Obsidian and Champagne brand baseline
+### Authentication & Workspace
+- JWT-based authentication.
+- User self-registration and sign-in.
+- One shared workspace for all registered users.
+- Fixed platform administrator account.
+- Role-based access control.
+- Users cannot create workspaces or grant themselves administrator access.
 
-## Repository structure
+### Platform Administrator Dashboard
+- Aggregate user statistics.
+- Shared document totals.
+- Workspace storage usage.
+- Seven-day registration activity.
+- Seven-day document upload activity.
+- Seven-day sign-in activity.
+
+### Document Management
+- Browse and search shared documents.
+- Upload and download documents.
+- Preview PDF and image files.
+- Edit personal document titles and descriptions.
+- Delete only documents uploaded by the signed-in user.
+- Maximum upload size: 25 MB.
+- Supports PDF, Office, CSV, text, and image files.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Backend | Python, Django, Django REST Framework |
+| Frontend | React, TypeScript, Vite |
+| Styling | Tailwind CSS |
+| Data Fetching | TanStack Query |
+| Database | SQLite (local), PostgreSQL-ready |
+| Authentication | JWT |
+| Background Tasks | Celery |
+| Message Broker | Redis |
+| API Documentation | OpenAPI, Swagger |
+| Infrastructure | Docker, Docker Compose |
+
+## Project Structure
 
 ```text
 DOCUSPHERE/
+│
 ├── backend/
 │   ├── docusphere/       # Project configuration and Celery entry point
 │   ├── apps/             # Identity, organizations, and documents
 │   ├── config/           # Deployment and shared configuration
 │   ├── tests/            # Backend integration and isolation tests
 │   └── requirements.txt
+│
 ├── frontend/
-│   ├── src/app/          # App shell and routing
-│   ├── src/features/     # Domain feature modules
-│   ├── src/components/   # Reusable UI components
-│   ├── src/hooks/
-│   ├── src/lib/
-│   └── src/types/
+│   ├── src/
+│   │   ├── app/          # App shell and routing
+│   │   ├── features/     # Domain feature modules
+│   │   ├── components/   # Reusable UI components
+│   │   ├── hooks/
+│   │   ├── lib/
+│   │   └── types/
+│   └── package.json
+│
 ├── docker/
 ├── docs/
-└── scripts/
+├── scripts/
+├── docker-compose.yml
+├── .env.example
+└── README.md
 ```
 
-## Local development
+## Getting Started
 
-### Backend
+### Prerequisites
+
+Install the following before running the project:
+
+- Python
+- Node.js and npm
+- Git
+- Docker Desktop (for Docker development)
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/sanket2407kadam/DocuSphere.git
+cd DocuSphere
+```
+
+### 2. Backend Setup
+
+From the project root, create and activate a virtual environment:
 
 ```powershell
+python -m venv .venv
 .\.venv\Scripts\Activate.ps1
+```
+
+Navigate to the backend:
+
+```powershell
 cd backend
+```
+
+Install dependencies:
+
+```powershell
+pip install -r requirements.txt
+```
+
+Run database migrations:
+
+```powershell
 python manage.py migrate
+```
+
+Configure the platform administrator password in `backend/.env` before creating the administrator account.
+
+```env
+PLATFORM_ADMIN_PASSWORD=your_strong_password
+PLATFORM_ADMIN_EMAIL=admin@example.com
+PLATFORM_WORKSPACE_NAME=DocuSphere Workspace
+```
+
+Bootstrap the platform administrator:
+
+```powershell
+python manage.py bootstrap_platform_admin
+```
+
+Start the backend:
+
+```powershell
 python manage.py runserver
 ```
 
-For local development, leave `DATABASE_URL` unset to use `backend\db.sqlite3`.
-Set a strong `PLATFORM_ADMIN_PASSWORD` in `backend\.env` before bootstrapping
-the admin account.
+### 3. Frontend Setup
 
-Backend URLs:
-
-- Health: `http://localhost:8000/api/v1/health/`
-- Swagger: `http://localhost:8000/api/docs/`
-- Django admin: `http://localhost:8000/admin/`
-
-Set a strong `PLATFORM_ADMIN_PASSWORD` in `backend\.env`, then run
-`python manage.py bootstrap_platform_admin` from `backend`. The fixed username
-defaults to `platform-admin`; set `PLATFORM_ADMIN_EMAIL` if needed. Set
-`PLATFORM_WORKSPACE_NAME` to change the shared workspace name.
-The password remains in the ignored environment file, never in source code.
-The bootstrap command creates the one administrator and consolidates existing
-workspaces while preserving their users, documents, departments, and roles.
-Run it again only when you intend to synchronize or reset the admin password.
-
-### Frontend
+Open another terminal from the project root:
 
 ```powershell
 cd frontend
@@ -77,28 +151,64 @@ npm install
 npm run dev
 ```
 
-Frontend: `http://localhost:5173`
+The frontend will be available at:
 
-After sign-in, `platform-admin` opens the administrator dashboard, which shows
-aggregate user counts, shared document totals, storage use, and seven-day
-registration, upload, and sign-in activity. Other accounts open the user
-workspace, where they can see document totals and storage usage. Users can
-register into the existing shared workspace; registration cannot create
-workspaces or grant admin access.
+`http://localhost:5173`
 
-### Workspace documents
+## Backend URLs
 
-Users can view their profile and workspace, browse and search shared documents,
-preview PDFs and images, upload and download files, edit their own document
-titles and descriptions, and delete their own uploads. Uploads are limited to
-25 MB and support PDF, Office, CSV, text, and image files.
+| Service | URL |
+|---|---|
+| Backend API | `http://localhost:8000/api/v1/` |
+| Health Check | `http://localhost:8000/api/v1/health/` |
+| Swagger Documentation | `http://localhost:8000/api/docs/` |
+| Django Admin | `http://localhost:8000/admin/` |
+| Frontend | `http://localhost:5173` |
 
-## Docker development
+## Docker Development
+
+DocuSphere also supports running its development infrastructure through Docker Compose.
+
+Create the environment file:
 
 ```powershell
 Copy-Item .env.example .env
+```
+
+Start the services:
+
+```powershell
 docker compose up --build
 ```
 
-PostgreSQL, Redis, Django, Celery, and the frontend run together. The `.env.example`
-database host is `db`, which is only valid inside Docker.
+The Docker environment includes:
+
+- PostgreSQL
+- Redis
+- Django backend
+- Celery worker
+- React frontend
+
+**Important:** The database hostname `db` in `.env.example` is intended for Docker networking. For local development outside Docker, leave `DATABASE_URL` unset to use `backend/db.sqlite3`.
+
+## Security & Access Control
+
+- Administrator access is restricted to the fixed platform administrator account.
+- Users cannot grant themselves administrator permissions.
+- Users can delete only their own uploaded documents.
+- Administrator credentials are configured through environment variables.
+- Environment files containing real credentials should never be committed to GitHub.
+
+## Project Phase
+
+**Phase 1 – Foundation**
+
+The first phase establishes the core document workspace, authentication, administrator dashboard, user document vault, API documentation, and Docker-based development infrastructure.
+
+Future enhancements can extend the platform with additional enterprise document management capabilities.
+
+---
+
+**Developed by Sanket Kadam**
+
+GitHub: https://github.com/sanket2407kadam
